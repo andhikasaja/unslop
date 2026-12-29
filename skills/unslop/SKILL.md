@@ -10,7 +10,7 @@ metadata:
 
 # Unslop
 
-unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
+unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation. *(This modular edition adds opt-in references and token/contrast updates adapted from [heydamir/unslop](https://github.com/heydamir/unslop) community issues and PRs: #1, #15, #37, #62, #80, #88, #96, #97, #98, #99.)*
 
 Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
 
@@ -32,11 +32,15 @@ Which visual styles tend to work, and which fail, is in [references/visuals.md](
 
 ## Run it
 
-1. **Look at the screen.** Find the files that render it. If you can run the app or open the file in a browser and take a screenshot, do it, so you judge what people see and not only the code.
+1. **Look at the screen.** Find the files that render it. If you can run the app or open the file in a browser and take a screenshot (for example via a built-in browser subagent in Google Antigravity), do it, so you judge what people see and not only the code.
    - Only a link to a live site, no code? Save the page with `node <skill folder>/scripts/snapshot.mjs <url> unslop/original.html` and work on a copy of that file. A local HTML file works in place of the URL. Add `--dark` or `--light` to match the theme the user sees. It also saves `original.live.png`, a screenshot of the live page, so render the saved copy and compare the two before you start. The script scrolls through the page first, so lazy-loaded sections and images are captured. Animated backgrounds drawn by scripts do not survive, so describe them in the audit from the live page.
    - Only a screenshot? Rebuild the screen as one static HTML file first, matching it closely, and treat that as the original.
    - In both cases the result is a redesigned page in code that the user can hand to whoever owns the real site, so say that in the report.
-2. **Audit.** Go through [references/signs.md](references/signs.md) and list every sign you find, one line each with where it lives. If the screen is in Arabic, Persian, Urdu or Hebrew, or should be, read [references/rtl.md](references/rtl.md) first. Its rules win where they differ from the passes. If it is in Korean, Japanese or Chinese, read [references/cjk.md](references/cjk.md) first, the same way.
+2. **Audit.** Go through [references/signs.md](references/signs.md) and list every sign you find, one line each with where it lives. Read conditional references only when they apply:
+   - Arabic, Persian, Urdu or Hebrew: [references/rtl.md](references/rtl.md) (wins where it differs).
+   - Korean, Japanese or Chinese: [references/cjk.md](references/cjk.md) (wins where it differs).
+   - User asks for the opt-in "soft SaaS" / elevated Linear-like dashboard look: [references/soft-saas.md](references/soft-saas.md) (wins where it differs).
+   - Production readiness, multi-screen apps, Color lock (keep real brand palettes), read-only audit mode, or safe Git workflow: [references/production.md](references/production.md).
 3. **Decide how much to change.** Read the audit honestly before planning anything.
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process below.
    - **Light slop**, a screen that is mostly designed with a few signs left. Polish mode. Fix only what the audit found, take the direction from the existing brand instead of inventing a new one, and keep the palette, type, layout and visual. Bigger ideas, like a moment that is missing or a scene for the hero, go into the report as suggestions, not changes.
@@ -47,7 +51,7 @@ Which visual styles tend to work, and which fail, is in [references/visuals.md](
 7. **Report** the direction, a few lines per pass about what changed, and any image prompt you wrote.
 8. **Record, when asked or when the user wants something to share.** Build the story file and render the video described in [Story video](#story-video). If the user asks for it at the start, write each pass into the story file as you go.
 
-Keep a run quick. Render the screen to check it at most three times. When the screen needs a generated image, show the prompt, the model and the size together with the direction in step 4. Generation can cost money, so ask even when the user said to just do it. Once they agree, start it and keep doing the first passes while it runs, instead of waiting for it.
+Keep a run quick. Render the screen to check it at most three times. When the screen needs a generated image (via a built-in image tool/subagent or an MCP image server), show the prompt, the model and the size together with the direction in step 4 and ask before running—even for built-in generators or when the user said to just do it. Once they agree, start it and keep doing the first passes while it runs, instead of waiting for it.
 
 Exact values for every pass live in [references/tokens.md](references/tokens.md).
 
@@ -227,6 +231,9 @@ It adds a few minutes, so make it only when the user wants it.
 - [ ] Type chosen for the character, weights 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
 - [ ] Right to left screens follow [references/rtl.md](references/rtl.md): `dir` and `lang` set, logical properties, the layout mirrored, directional icons flipped, mixed text isolated, one digit system, zero letter spacing on Arabic
 - [ ] Korean, Japanese and Chinese screens follow [references/cjk.md](references/cjk.md): `lang` set, a family drawn for the script and loaded, no italic, line breaking set for the script
+- [ ] If the user requested the opt-in Soft SaaS preset, check [references/soft-saas.md](references/soft-saas.md) overrides (semantic hues, KPI weight, uppercase group labels, stat card icon)
+- [ ] For production/multi-screen apps or read-only audits, apply [references/production.md](references/production.md) (Color lock, `prefers-reduced-motion`, sticky focus clearance, native drag feel, cross-screen consistency)
+- [ ] Semantic status text and badges reach at least 4.5 to 1 contrast against their final background (including 10% light tints)
 - [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims
 - [ ] Numbers in one format with tabular figures
 - [ ] Nested radii add up

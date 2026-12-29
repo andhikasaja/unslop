@@ -52,7 +52,16 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 
 Muted text is for meta and captions only and stays near 4.5 to 1 on its surface. Body text uses primary or secondary.
 
-Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a34a on light, negative #e5484d on dark and #dc2626 on light.
+Semantic colors on dark surfaces: positive `#4cc38a`, negative `#e5484d`, warning `#f59e0b`, info `#60a5fa`.
+
+| Meaning | Light accent (tint) | Light text | Min contrast on 10% tint (all light ramps) |
+| --- | --- | --- | --- |
+| Positive | `#16a34a` | `#166534` | 5.34:1 |
+| Negative | `#dc2626` | `#b91c1c` | 4.65:1 |
+| Warning | `#d97706` | `#92400e` | 5.37:1 |
+| Info | `#2563eb` | `#1e40af` | 6.37:1 |
+
+Use the light text shade for status labels, badges and metric changes. For a tinted background, mix up to 10% of the matching accent into the surface. Check that normal-size text keeps at least 4.5 to 1 contrast against the final background when adapting the palette.
 
 ## Accent
 
@@ -61,12 +70,15 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 - Text on the accent reaches 4.5 to 1 contrast. Darken the accent or use dark text when it does not.
 - The accent covers a few percent of the screen, like the primary action, the selection and one key figure.
 
-## Buttons
+## Buttons, inputs and status badges
 
 - Hero buttons 44 to 48 tall, navigation buttons 32 to 36, padding 16 to 20 on the sides.
+- App buttons: padding `10px 14px` (compact) or `12px 16px` (default), radius 8 to 10.
 - Primary on dark: an off white from the ramp with dark text, or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
 - Secondary: the raised surface with a hairline, primary text.
 - A soft top highlight like `inset 0 1px 0 rgba(255,255,255,0.12)` on dark buttons gives depth without a glow.
+- Inputs and search: height 36 to 40, side padding 12, hairline border, raised or card surface, radius 8 to 10, clear keyboard focus ring.
+- Status badges (real workflow states only, never counts or decoration): rounded pill (`9999px` or half height in story videos), padding `2px 8px` or `4px 10px`, 12 to 13px medium weight, soft 8 to 10% tint of the semantic accent with the accessible light/dark text shade above, no border and no glow.
 
 ## Type families
 
@@ -108,6 +120,7 @@ Letter spacing is 0 for anything under 16px, slightly positive like 0.01em is fi
 | Row, input, button | 8 to 10 |
 | Card | 12 to 16 |
 | Panel or window | 14 to 20 |
+| Modal or large hero card | 24 |
 
 Nested radius: inner = outer − padding, never below 4. A 16px card with 8px padding holds items with an 8px radius.
 
@@ -118,7 +131,16 @@ lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 
 ## Depth
 
 - Dark: surface steps plus a hairline. An active row can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight.
-- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things, `0 8px 24px rgba(0,0,0,0.06)` for floating ones.
+- Light:
+
+| Use, light theme | Shadow |
+| --- | --- |
+| Small controls, chips | `0 1px 2px rgba(0,0,0,0.05)` |
+| Card at rest | `0 2px 8px rgba(0,0,0,0.06)` (or softer `0 4px 12px rgba(0,0,0,0.04)`) |
+| Clickable card on hover | `0 6px 16px rgba(0,0,0,0.08)` (interactive cards only; never static cards) |
+| Floating menus, modals | `0 8px 24px rgba(0,0,0,0.06)` |
+
+To animate a clickable card hover without animating `box-shadow`, place the stronger hover shadow on a `::after` pseudo-element at `opacity: 0` and transition its `opacity` to `1` on hover.
 
 ## Motion
 
